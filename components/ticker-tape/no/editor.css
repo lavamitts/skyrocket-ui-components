@@ -1,0 +1,28 @@
+.swu-ticker-editor {
+    border: 1px dashed #949494;
+    padding: 1rem;
+    border-radius: 4px;
+}
+
+.swu-ticker-editor__badge {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.65;
+    margin-bottom: 0.75rem;
+}
+
+.swu-ticker-editor__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.swu-ticker-editor .swu-ticker__item-wrapper {
+    background: rgba(128, 128, 128, 0.1);
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    border-radius: 4px;
+    padding: 0.4rem 0.75rem;
+}
