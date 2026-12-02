@@ -252,3 +252,135 @@ function skyrocket_ui_render_feature_card($attributes)
     include $template_path;
     return ob_get_clean();
 }
+
+// Inside skyrocket_ui_register_blocks()[cite: 4]:
+skyrocket_ui_register_header_promotion();
+add_shortcode('skyrocket_header_promotion', 'skyrocket_ui_shortcode_header_promotion');
+
+/**
+ * Register the Header Promotion block and assets.
+ */
+function skyrocket_ui_register_header_promotion()
+{
+    $base_url = SKYROCKET_UI_URL . 'components/header-promotion/';
+
+    wp_register_style(
+        'skyrocket-header-promotion-style',
+        $base_url . 'header-promotion.css',
+        array(),
+        SKYROCKET_UI_VERSION
+    );
+
+    wp_register_script(
+        'skyrocket-header-promotion-view',
+        $base_url . 'header-promotion.js',
+        array(),
+        SKYROCKET_UI_VERSION,
+        true
+    );
+
+    wp_register_script(
+        'skyrocket-header-promotion-editor',
+        $base_url . 'header-promotion-editor.js',
+        array(
+            'wp-blocks',
+            'wp-element',
+            'wp-i18n',
+            'wp-block-editor',
+            'wp-components',
+        ),
+        SKYROCKET_UI_VERSION,
+        true
+    );
+
+    register_block_type(
+        'skyrocket/header-promotion',
+        array(
+            'api_version' => 3,
+            'style' => 'skyrocket-header-promotion-style',
+            'editor_style' => 'skyrocket-header-promotion-style',
+            'script' => 'skyrocket-header-promotion-view',
+            'editor_script' => 'skyrocket-header-promotion-editor',
+            'attributes' => array(
+                'eyebrow' => array('type' => 'string', 'default' => 'This week only'),
+                'message' => array('type' => 'string', 'default' => '30% off all massages'),
+                'promoCode' => array('type' => 'string', 'default' => 'RELAX30'),
+                'ctaLabel' => array('type' => 'string', 'default' => 'Book now'),
+                'ctaUrl' => array('type' => 'string', 'default' => ''),
+                'ctaTarget' => array('type' => 'string', 'default' => '_self'),
+                'dismissible' => array('type' => 'boolean', 'default' => false),
+            ),
+            'render_callback' => 'skyrocket_ui_render_header_promotion',
+        )
+    );
+}
+
+/**
+ * Render the header promotion from its component template.
+ *
+ * @param array $attributes Block attributes.
+ * @return string
+ */
+function skyrocket_ui_render_header_promotion($attributes)
+{
+    $template_path = SKYROCKET_UI_PATH . 'components/header-promotion/template.php';
+
+    if (!file_exists($template_path)) {
+        return '';
+    }
+
+    ob_start();
+    include $template_path;
+    return ob_get_clean();
+}
+
+/**
+ * Render a Synced Pattern (wp_block) by ID or slug for the header promotion bar.
+ * Usage: [skyrocket_header_promotion pattern_id="123"] or [skyrocket_header_promotion slug="massage-offer"]
+ *
+ * @param array $atts Shortcode attributes.
+ * @return string
+ */
+function skyrocket_ui_shortcode_header_promotion($atts)
+{
+    $atts = shortcode_atts(
+        array(
+            'pattern_id' => 0,
+            'slug' => '',
+        ),
+        $atts,
+        'skyrocket_header_promotion'
+    );
+
+    $post = null;
+
+    if (!empty($atts['pattern_id'])) {
+        $post = get_post((int) $atts['pattern_id']);
+    } elseif (!empty($atts['slug'])) {
+        $found = get_posts(
+            array(
+                'name' => sanitize_title($atts['slug']),
+                'post_type' => 'wp_block',
+                'post_status' => array('publish', 'draft'),
+                'posts_per_page' => 1,
+            )
+        );
+        if (!empty($found)) {
+            $post = $found[0];
+        }
+    }
+
+    if (!$post || $post->post_type !== 'wp_block') {
+        return '';
+    }
+
+    // Setting a draft Synced Pattern lets the owner turn the bar off cleanly without deleting it.
+    if ($post->post_status !== 'publish') {
+        return '';
+    }
+
+    wp_enqueue_style('skyrocket-header-promotion-style');
+    wp_enqueue_script('skyrocket-header-promotion-view');
+
+    return do_blocks($post->post_content);
+}
