@@ -1,0 +1,296 @@
+$card-max-width: 320px;
+$card-gap: 2rem;
+$card-breakpoint-tablet: 1000px;
+$card-breakpoint-mobile: 745px;
+$keyline-stroke-width: 4px;
+
+// --------------------------------------------------
+// Card
+// --------------------------------------------------
+
+.sr-card {
+    --sr-keyline-stroke: #ffffff;
+    --sr-keyline-stroke-width: $keyline-stroke-width;
+    --sr-overlay-bg: rgba(0, 0, 0, 0.35);
+    --sr-title-top: 50%;
+    --sr-inset: 20px;
+    --sr-copy-gap: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    width: 100%;
+    max-width: none;
+}
+
+// --------------------------------------------------
+// Grid layout
+// --------------------------------------------------
+
+/* Grid containers */
+.sr-cards-grid:not(.stk-block-column):not(.wp-block-stackable-column),
+.sr-card__grid:not(.stk-block-column):not(.wp-block-stackable-column),
+.sr-cards-grid .stk-block-content.stk-inner-blocks:not(:has(> .block-editor-inner-blocks)),
+.sr-card__grid .stk-block-content.stk-inner-blocks:not(:has(> .block-editor-inner-blocks)) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $card-gap;
+    align-items: start;
+    width: 100%;
+}
+
+/* Cards inside grids */
+.sr-cards-grid > .sr-card,
+.sr-card__grid > .sr-card,
+.sr-cards-grid .stk-inner-blocks > .sr-card,
+.sr-card__grid .stk-inner-blocks > .sr-card {
+    justify-self: stretch;
+    width: 100%;
+    max-width: none;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Core Row/Flex block distribution */
+.wp-block-group.is-layout-flex > .sr-card,
+.wp-block-group.is-layout-flex > .wp-block:has(> .sr-card) {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+/* Tablet: two columns */
+@media (max-width: #{$card-breakpoint-tablet - 1px}) {
+    .sr-cards-grid:not(.stk-block-column):not(.wp-block-stackable-column),
+    .sr-card__grid:not(.stk-block-column):not(.wp-block-stackable-column),
+    .sr-cards-grid .stk-block-content.stk-inner-blocks:not(:has(> .block-editor-inner-blocks)),
+    .sr-card__grid .stk-block-content.stk-inner-blocks:not(:has(> .block-editor-inner-blocks)) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile: single column, capped width */
+@media (max-width: #{$card-breakpoint-mobile - 1px}) {
+    .sr-cards-grid:not(.stk-block-column):not(.wp-block-stackable-column),
+    .sr-card__grid:not(.stk-block-column):not(.wp-block-stackable-column),
+    .sr-cards-grid .stk-block-content.stk-inner-blocks:not(:has(> .block-editor-inner-blocks)),
+    .sr-card__grid .stk-block-content.stk-inner-blocks:not(:has(> .block-editor-inner-blocks)) {
+        grid-template-columns: minmax(0, min(100%, #{$card-max-width}));
+        justify-content: center;
+    }
+}
+
+// --------------------------------------------------
+// Card box
+// --------------------------------------------------
+
+.sr-card__box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #141414;
+    color: #ffffff;
+}
+
+// --------------------------------------------------
+// Link
+// --------------------------------------------------
+
+.sr-card__link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.sr-card__link:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -3px;
+}
+
+// --------------------------------------------------
+// Background image
+// --------------------------------------------------
+
+.sr-card__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+// --------------------------------------------------
+// Overlay
+// --------------------------------------------------
+
+.sr-card__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--sr-overlay-bg);
+    opacity: 1;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+// --------------------------------------------------
+// Copy
+// --------------------------------------------------
+
+.sr-card__copy {
+    position: absolute;
+    top: var(--sr-title-top);
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding-inline: calc(var(--sr-inset) + var(--sr-copy-gap));
+    text-align: center;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.sr-card__copy--top {
+    --sr-title-top: 20%;
+}
+
+.sr-card__copy--center {
+    --sr-title-top: 50%;
+}
+
+.sr-card__copy--bottom {
+    --sr-title-top: 75%;
+}
+
+// --------------------------------------------------
+// Typography
+// --------------------------------------------------
+
+.sr-card__title {
+    margin: 0 !important;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: #ffffff !important;
+}
+
+.sr-card__description {
+    margin: 0;
+    // font-size: 1.95rem;
+    line-height: 1.5;
+    color: inherit;
+
+    a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    @media screen and (max-width: $card-breakpoint-tablet) {
+        text-align: center;
+    }
+}
+
+// --------------------------------------------------
+// Keylines
+// --------------------------------------------------
+
+.sr-card__keylines {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    pointer-events: none;
+    shape-rendering: crispEdges;
+}
+
+.sr-card__keyline {
+    --sr-line-length: #{$card-max-width};
+
+    fill: none;
+    stroke: var(--sr-keyline-stroke);
+    stroke-width: sr-keyline-stroke-width;
+    stroke-linecap: square;
+    stroke-dasharray: var(--sr-line-length);
+    stroke-dashoffset: var(--sr-line-length);
+    opacity: 0;
+    transition:
+        stroke-dashoffset 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 0.05s linear 0.52s;
+}
+
+// --------------------------------------------------
+// Hover and focus effects
+// --------------------------------------------------
+
+.sr-card__link:hover .sr-card__bg,
+.sr-card__link:focus-visible .sr-card__bg {
+    transform: scale(1.05);
+}
+
+.sr-card__link:hover .sr-card__overlay,
+.sr-card__link:focus-visible .sr-card__overlay {
+    opacity: 0;
+}
+
+.sr-card__link:hover .sr-card__keyline,
+.sr-card__link:focus-visible .sr-card__keyline {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition:
+        stroke-dashoffset 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 0.01s linear;
+}
+
+// --------------------------------------------------
+// Scroll reveal
+// --------------------------------------------------
+
+.sr-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sr-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+// --------------------------------------------------
+// Reduced motion
+// --------------------------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+    .sr-card__bg,
+    .sr-card__overlay,
+    .sr-card__keyline,
+    .sr-reveal {
+        transition: none;
+    }
+
+    .sr-reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .sr-card__link:hover .sr-card__bg,
+    .sr-card__link:focus-visible .sr-card__bg {
+        transform: none;
+    }
+
+    .sr-card__keyline {
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}

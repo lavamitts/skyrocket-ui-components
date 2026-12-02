@@ -1,0 +1,27 @@
+{
+  "name": "skyrocket-ui-components",
+  "version": "1.0.0",
+  "description": "Namespaced custom UI components with WYSIWYG block editing for WordPress.",
+  "main": "index.js",
+  "scripts": {
+    "sass:feature-card": "sass --watch --no-source-map components/feature-card/scss/feature-card.scss:components/feature-card/feature-card.css --style=expanded",
+    "sass:ticker-tape": "sass --watch --no-source-map components/ticker-tape/scss/ticker-tape.scss:components/ticker-tape/ticker-tape.css --style=expanded",
+    "watch": "sass --watch components --no-source-map --style=expanded",
+    "build": "sass components --no-source-map --style=expanded"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lavamitts/skyrocket-ui-components.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/lavamitts/skyrocket-ui-components/issues"
+  },
+  "homepage": "https://github.com/lavamitts/skyrocket-ui-components#readme",
+  "devDependencies": {
+    "sass": "^1.108.1"
+  }
+}
